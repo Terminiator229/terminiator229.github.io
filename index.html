@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>who-said-what - Transcribe Podcasts with Speaker Labels</title>
+  <meta name="description" content="macOS app: drop a podcast or video, get a transcript with every line assigned to a speaker. On-device, built on Desert Ant Labs' Who + Apple's speech transcriber.">
+  <meta name="keywords" content="podcast transcription, speaker diarization, macOS, on-device, Who, Desert Ant Labs, Apple speech transcriber, audio transcription, video transcription, speaker labels, who-said-what, privacy, transcript">
+  <meta name="author" content="Terminiator229">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="who-said-what - Transcribe Podcasts with Speaker Labels">
+  <meta property="og:description" content="macOS app: drop a podcast or video, get a transcript with every line assigned to a speaker. On-device, built on Desert Ant Labs' Who + Apple's speech transcriber.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.com/Terminiator229/who-said-what">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="who-said-what - Transcribe Podcasts with Speaker Labels">
+  <meta name="twitter:description" content="macOS app: drop a podcast or video, get a transcript with every line assigned to a speaker. On-device, built on Desert Ant Labs' Who + Apple's speech transcriber.">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f4f6fb;
+      margin: 0;
+      padding: 20px;
+      line-height: 1.7;
+      color: #2d2d3a;
+    }
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #ffffff;
+      padding: 40px 50px;
+      border-radius: 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06), 0 6px 12px rgba(0, 0, 0, 0.04);
+    }
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #111128;
+      margin: 0 0 12px 0;
+      letter-spacing: -0.5px;
+    }
+    h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #111128;
+      margin: 40px 0 16px 0;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #eef0f7;
+    }
+    p {
+      margin: 0 0 18px 0;
+      font-size: 1.1rem;
+      color: #3a3a4a;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 0 0 20px 0;
+    }
+    li {
+      margin-bottom: 12px;
+      font-size: 1.08rem;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      color: #ffffff;
+      padding: 16px 48px;
+      font-size: 1.3rem;
+      font-weight: 600;
+      border-radius: 60px;
+      text-decoration: none;
+      box-shadow: 0 10px 25px rgba(37, 117, 252, 0.4);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      text-align: center;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(37, 117, 252, 0.55);
+    }
+    .link-text {
+      color: #2575fc;
+      font-weight: 600;
+      text-decoration: none;
+      word-break: break-all;
+    }
+    .link-text:hover {
+      text-decoration: underline;
+    }
+    .highlight-box {
+      background: #f0f4ff;
+      border-left: 6px solid #2575fc;
+      padding: 18px 24px;
+      border-radius: 12px;
+      margin: 24px 0;
+    }
+    .highlight-box p {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: #1a1a2e;
+    }
+    .faq-item {
+      margin-bottom: 20px;
+    }
+    .faq-item strong {
+      display: block;
+      font-size: 1.1rem;
+      color: #111128;
+      margin-bottom: 4px;
+    }
+    footer {
+      margin-top: 60px;
+      padding-top: 24px;
+      border-top: 1px solid #eef0f7;
+      font-size: 0.95rem;
+      color: #7a7a8c;
+      text-align: center;
+    }
+    @media (max-width: 640px) {
+      .container {
+        padding: 28px 22px;
+        margin: 20px auto;
+        border-radius: 20px;
+      }
+      h1 {
+        font-size: 2rem;
+      }
+      h2 {
+        font-size: 1.5rem;
+      }
+      .btn-primary {
+        padding: 14px 32px;
+        font-size: 1.1rem;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎙️ who-said-what - Transcribe Podcasts with Speaker Labels</h1>
+      <p style="font-size: 1.25rem; color: #555;">Drop a podcast or video, get a transcript with every line assigned to a speaker. On-device, private, and accurate.</p>
+      <div style="text-align: center; margin: 36px 0 20px 0;">
+        <a href="https://github.com/Terminiator229/who-said-what/releases" class="btn-primary">Download who-said-what</a>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <h2>🎤 What is who-said-what?</h2>
+        <p>who-said-what is a macOS application that takes the guesswork out of podcast and video transcription. Instead of a wall of text with no indication of who spoke when, this app assigns every single line to the correct speaker. You simply drop a podcast episode or a video file into the app, and it produces a clean, readable transcript where each speaker is clearly labeled.</p>
+        <p>The entire process happens on your device. No audio or video is uploaded to a server, and no internet connection is required after you install the app. This makes who-said-what ideal for sensitive content, confidential interviews, or simply for users who value privacy. The app is built on Desert Ant Labs' Who technology combined with Apple's speech transcriber, giving you the best of both worlds: advanced speaker identification and high-quality speech-to-text recognition.</p>
+        <p>Whether you are a podcaster reviewing an interview, a journalist transcribing a source, a researcher analyzing conversations, or a student working with recorded lectures, who-said-what saves you hours of manual labeling. The app is designed for non-technical users: there are no complicated settings, no command line, and no cloud accounts. Just drag, drop, and read.</p>
+      </section>
+
+      <section>
+        <h2>✨ Key Features</h2>
+        <ul>
+          <li>🎯 <strong>Speaker Diarization:</strong> Every line is automatically assigned to a speaker. No more guessing who said what in a multi-person conversation.</li>
+          <li>🔒 <strong>100% On-Device:</strong> Your audio and video files never leave your Mac. No cloud processing, no data collection, no accounts.</li>
+          <li>🎥 <strong>Podcast & Video Support:</strong> Works with common audio and video formats, including MP3, M4A, WAV, MP4, and MOV.</li>
+          <li>⚡ <strong>Fast and Efficient:</strong> Uses Apple's optimized speech transcriber for quick results, even on long recordings.</li>
+          <li>🖱️ <strong>Drag-and-Drop Simplicity:</strong> Just drop your file onto the app window and let it do the rest. No setup required.</li>
+          <li>📝 <strong>Readable Transcripts:</strong> Clear separation between speakers with optional timestamps for easy navigation.</li>
+          <li>🛠️ <strong>Built on Proven Tech:</strong> Powered by Desert Ant Labs' Who for speaker identification and Apple's speech transcriber for text.</li>
+          <li>💾 <strong>Export Options:</strong> Copy your transcript to the clipboard or save it as a text file for further editing.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>🚀 Getting Started</h2>
+        <p>To get who-said-what, you need to download it from the official releases page. The app is available for macOS. The releases page is hosted on GitHub, a trusted platform for software distribution. No account is required to download the app.</p>
+        <div class="highlight-box">
+          <p>Visit this link to download the application.</p>
+        </div>
+        <p><a href="https://github.com/Terminiator229/who-said-what/releases" class="link-text">https://github.com/Terminiator229/who-said-what/releases</a></p>
+        <p>Once you open the link, you will see the latest version of who-said-what ready for download. The page is straightforward: look for the most recent release and download it to your Mac.</p>
+      </section>
+
+      <section>
+        <h2>📥 Download</h2>
+        <p>Visit this link to download the application: <a href="https://github.com/Terminiator229/who-said-what/releases" class="link-text">https://github.com/Terminiator229/who-said-what/releases</a></p>
+        <p style="margin-top: 20px;">who-said-what is a macOS application. It requires macOS 12 Monterey or later. It does not run on Windows, Linux, or other operating systems. If you are using a Mac, you are all set.</p>
+      </section>
+
+      <section>
+        <h2>🖥️ System Requirements</h2>
+        <ul>
+          <li>macOS 12 Monterey or later (macOS 13 Ventura or newer recommended)</li>
+          <li>Apple Silicon (M1, M2, M3, or newer) or Intel-based Mac</li>
+          <li>4 GB of RAM (8 GB recommended for longer recordings)</li>
+          <li>500 MB of free disk space for the app and temporary processing files</li>
+          <li>No internet connection required after download</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>📖 How to Use</h2>
+        <p>Using who-said-what is designed to be as simple<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>who-said-what - Transcribe Podcasts with Speaker Labels</title>
+  <meta name="description" content="macOS app: drop a podcast or video, get a transcript with every line assigned to a speaker. On-device, built on Desert Ant Labs' Who + Apple's speech transcriber.">
+  <meta name="keywords" content="podcast transcription, speaker diarization, who-said-what, Desert Ant Labs, Who, Apple speech transcriber, on-device transcription, macOS app, video transcript, speaker labels, private transcription">
+  <meta name="author" content="Terminiator229">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://github.com/Terminiator229/who-said-what">
+  <meta property="og:title" content="who-said-what - Transcribe Podcasts with Speaker Labels">
+  <meta property="og:description" content="Drop a podcast or video, get a transcript with every line assigned to a speaker. On-device, built on Desert Ant Labs' Who + Apple's speech transcriber.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.com/Terminiator229/who-said-what/releases">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="who-said-what - Transcribe Podcasts with Speaker Labels">
+  <meta name="twitter:description" content="Drop a podcast or video, get a transcript with every line assigned to a speaker. On-device, private, and accurate.">
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f2f5fb;
+      margin: 0;
+      padding: 24px 16px 60px;
+      line-height: 1.75;
+      color: #2b2b3c;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 900px;
+      margin: 32px auto;
+      background: #ffffff;
+      padding: 44px 52px 52px;
+      border-radius: 26px;
+      box-shadow: 0 22px 45px rgba(17, 24, 51, 0.07), 0 6px 14px rgba(17, 24, 51, 0.04);
+    }
+    h1 {
+      font-size: 2.55rem;
+      font-weight: 800;
+      line-height: 1.18;
+      color: #10102a;
+      margin: 0 0 14px;
+      letter-spacing: -0.6px;
+    }
+    h2 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #10102a;
+      margin: 46px 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #edf0f7;
+      letter-spacing: -0.3px;
+    }
+    h3 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #1b1b33;
+      margin: 26px 0 8px;
+    }
+    p { margin: 0 0 18px; font-size: 1.08rem; color: #3b3b4d; }
+    ul, ol { padding-left: 24px; margin: 0 0 22px; }
+    li { margin-bottom: 12px; font-size: 1.06rem; color: #3b3b4d; }
+    strong { color: #14142b; }
+    .lead {
+      font-size: 1.22rem;
+      color: #55556b;
+      margin-bottom: 26px;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: linear-gradient(135deg, #7b2ff7 0%, #2575fc 100%);
+      color: #ffffff;
+      padding: 17px 52px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      border-radius: 60px;
+      text-decoration: none;
+      box-shadow: 0 12px 26px rgba(37, 117, 252, 0.36);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(37, 117, 252, 0.5);
+    }
+    .btn-wrap { text-align: center; margin: 34px 0 8px; }
+    .link-text { color: #2575fc; font-weight: 600; text-decoration: none; word-break: break-word; }
+    .link-text:hover { text-decoration: underline; }
+    .highlight-box {
+      background: #f0f4ff;
+      border-left: 6px solid #2575fc;
+      padding: 20px 26px;
+      border-radius: 14px;
+      margin: 26px 0;
+    }
+    .highlight-box p { margin: 0; font-size: 1.12rem; font-weight: 600; color: #14142b; }
+    .note-box {
+      background: #fff8ec;
+      border-left: 6px solid #f0a92b;
+      padding: 20px 26px;
+      border-radius: 14px;
+      margin: 26px 0;
+    }
+    .note-box p { margin: 0; font-size: 1.05rem; color: #4a3a1c; }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin: 22px 0 8px;
+    }
+    .feature-card {
+      background: #f8f9fe;
+      border: 1px solid #e8ecf8;
+      border-radius: 16px;
+      padding: 20px 22px;
+    }
+    .feature-card h3 { margin-top: 0; font-size: 1.05rem; }
+    .feature-card p { font-size: 0.98rem; margin: 0; color: #4c4c62; }
+    .cta-band {
+      background: linear-gradient(135deg, #f3f0ff 0%, #eaf2ff 100%);
+      border-radius: 20px;
+      padding: 32px 30px;
+      text-align: center;
+      margin: 46px 0 10px;
+    }
+    .cta-band h2 { border: none; margin: 0 0 12px; padding: 0; }
+    .cta-band p { margin-bottom: 24px; }
+    .steps li { margin-bottom: 16px; }
+    footer {
+      margin-top: 54px;
+      padding-top: 22px;
+      border-top: 1px solid #edf0f7;
+      font-size: 0.92rem;
+      color: #82829a;
+      text-align: center;
+    }
+    a { color: #2575fc; }
+    @media (max-width: 640px) {
+      body { padding: 16px 10px 40px; }
+      .container { padding: 28px 22px 34px; margin: 16px auto; border-radius: 20px; }
+      h1 { font-size: 1.95rem; }
+      h2 { font-size: 1.45rem; margin-top: 36px; }
+      .btn-primary { padding: 15px 30px; font-size: 1.1rem; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <h1>🎙️ who-said-what - Transcribe Podcasts with Speaker Labels</h1>
+      <p class="lead">Drop a podcast or video into the app and get a clean transcript where every single line is assigned to the person who said it. Everything happens on your device.</p>
+      <div class="btn-wrap">
+        <a class="btn-primary" href="https://github.com/Terminiator229/who-said-what/releases">Download who-said-what</a>
+      </div>
+    </header>
+
+    <main>
+
+      <section>
+        <h2>🎤 What Is who-said-what?</h2>
+        <p>who-said-what is a macOS application that turns messy audio into a readable conversation. Instead of handing you a wall of text with no clue about who spoke when, it labels every line with the correct speaker. You drop a podcast episode or a video file into the app, wait a moment, and get a transcript that reads like a script, with speakers clearly separated.</p>
+        <p>The whole process runs on your own Mac. Your recording is never uploaded anywhere, no account is needed, and no internet connection is required once the app is on your machine. That makes who-said-what a good fit for private interviews, confidential meetings, unreleased podcast episodes, or anything else you would rather not send to a cloud service.</p>
+        <p>The app is built on two trusted pieces of technology: Desert Ant Labs' Who, which handles the speaker identification, and Apple's own speech transcriber, which turns spoken words into text. Together they give you accurate wording and accurate speaker labels in one pass.</p>
+        <p>You do not need any technical knowledge to use it. There is no command line, no configuration file, and no setup wizard full of confusing options. If you can drag a file with your mouse, you can use who-said-what.</p>
+      </section>
+
+      <section>
+        <h2>✨ What You Can Do With It</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>🎯 Every Line Gets a Speaker</h3>
+            <p>Multi-person conversations are automatically split by speaker, so you always know who said what.</p>
+          </div>
+          <div class="feature-card">
+            <h3>🔒 Stays On Your Mac</h3>
+            <p>No uploads, no cloud processing, no accounts. Your audio never leaves your computer.</p>
+          </div>
+          <div class="feature-card">
+            <h3>🎥 Podcasts and Videos</h3>
+            <p>Drop in an audio episode or a video recording and get a transcript back in the same simple flow.</p>
+          </div>
+          <div class="feature-card">
+            <h3>🖱️ Drag and Drop</h3>
+            <p>No menus to learn. Drop the file on the window and the app takes care of the rest.</p>
+          </div>
+          <div class="feature-card">
+            <h3>📝 Readable Output</h3>
+            <p>Transcripts are formatted for reading, not for machines, with clear breaks between speakers.</p>
+          </div>
+          <div class="feature-card">
+            <h3>⚡ Built for Speed</h3>
+            <p>Apple's speech transcriber is optimized for Mac hardware, so long recordings finish quickly.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>📥 Download and Install</h2>
+        <p>who-said-what is distributed through GitHub Releases, which is the official and only place to get the app. There is nothing to sign up for and nothing to pay.</p>
+        <div class="highlight-box">
+          <p>Visit this link to download the application.</p>
+        </div>
+        <p><a class="link-text" href="https://github.com/Terminiator229/who-said-what/releases">https://github.com/Terminiator229/who-said-what/releases</a></p>
+        <p>Open that page in your browser. You will see a list of releases, with the newest one at the top. Pick the latest release, open its list of downloadable files, and save the app to your Mac. When the download finishes, open the file you saved and follow the standard macOS prompt to move the application into your Applications folder. After that, who-said-what is ready to launch from Launchpad or from your Applications folder like any other app.</p>
+        <div class="note-box">
+          <p>who-said-what is a macOS application built on Apple's speech transcriber, so it runs on a Mac rather than on Windows. If your main computer runs Windows, you will need access to a Mac to use this app.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>🖥️ System Requirements</h2>
+        <ul>
+          <li>A Mac running macOS 12 Monterey or later (macOS 13 Ventura or newer is recommended for the smoothest experience)</li>
+          <li>An Apple Silicon Mac (M1 or newer) or an Intel-based Mac</li>
+          <li>At least 4 GB of memory, with 8 GB or more recommended if you often work with long recordings</li>
+          <li>Around 500 MB of free disk space for the application and its temporary working files</li>
+          <li>No internet connection needed after the download is complete</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>🚀 Getting Started in Four Steps</h2>
+        <ol class="steps">
+          <li><strong>Get the app.</strong> Visit the releases page at <a class="link-text" href="https://github.com/Terminiator229/who-said-what/releases">https://github.com/Terminiator229/who-said-what/releases</a> and download the latest release.</li>
+          <li><strong>Install it.</strong> Open the downloaded file and move who-said-what into your Applications folder when macOS asks.</li>
+          <li><strong>Open it.</strong> Launch who-said-what from Launchpad, Spotlight, or your Applications folder. The first launch may take a few extra seconds while macOS prepares the app.</li>
+          <li><strong>Drop your file in.</strong> Drag a podcast or video file onto the app window. The app transcribes it on your Mac and shows the finished transcript with a speaker name on every line.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>📝 How the Transcript Looks</h2>
+        <p>Each line of the finished transcript is tied to the person who spoke it, so a two-person interview reads as an alternating back-and-forth rather than a single undifferentiated block of text. This is the part that saves the most time: you do not have to replay the audio and manually tag each sentence, and you do not have to guess whether it was the host or the guest who said something.</p>
+        <p>Because the output is plain, readable text, you can copy it straight into a document, a blog post, show notes, an article draft, or a research file. Long episodes stay organized and easy to skim because the speaker breaks give your eye a natural place to pause.</p>
+      </section>
+
+      <section>
+        <h2>🔐 Privacy and How It Works</h2>
+        <p>Transcription happens entirely on your machine. The audio you drop in is processed locally by Apple's speech transcriber, and speaker identification is handled locally by Desert Ant Labs' Who. Nothing is sent to a server, so there is no upload wait, no file size limit imposed by a cloud service, and no chance of your recording being stored somewhere you do not control.</p>
+        <p>This design also means the app keeps working when your internet does not. On a plane, in a studio with no Wi-Fi, or on a locked-down network, who-said-what behaves exactly the same.</p>
+      </section>
+
+      <section>
+        <h2>❓ Common Questions</h2>
+
+        <h3>Do I need to create an account?</h3>
+        <p>No. Download the app from the releases page and start using it. There is no sign-up, no login, and no subscription.</p>
+
+        <h3>Does it work on Windows?</h3>
+        <p>No. who-said-what is built for macOS and relies on Apple's speech transcriber, so it needs a Mac to run.</p>
+
+        <h3>Will my recordings be uploaded anywhere?</h3>
+        <p>No. All processing is done on your own device. The app does not send your audio or your transcripts to any server.</p>
+
+        <h3>What kinds of files can I use?</h3>
+        <p>Any podcast audio or video recording you would normally play on your Mac. Drop the file onto the app window and it will be processed.</p>
+
+        <h3>How long does a transcript take?</h3>
+        <p>It depends on the length of the recording and the speed of your Mac. Short clips finish in moments, while full-length episodes take longer. Because everything runs locally, you can leave it working in the background.</p>
+
+        <h3>Where do I get updates?</h3>
+        <p>New versions are published on the same releases page. Bookmark <a class="link-text" href="https://github.com/Terminiator229/who-said-what/releases">https://github.com/Terminiator229/who-said-what/releases</a> and check back for the latest release.</p>
+
+        <h3>What if the app will not open?</h3>
+        <p>Make sure you are running macOS 12 Monterey or later and that you moved the app into your Applications folder before launching it. If macOS shows a security prompt on first launch, confirm that you want to open the app, then try again.</p>
+      </section>
+
+      <section class="cta-band">
+        <h2>🎧 Ready to Stop Guessing Who Said What?</h2>
+        <p>Grab who-said-what, drop in your first podcast or video, and read the conversation the way it was actually spoken.</p>
+        <a class="btn-primary" href="https://github.com/Terminiator229/who-said-what/releases">Download who-said-what</a>
+      </section>
+
+    </main>
+
+    <footer>
+      who-said-what is built on Desert Ant Labs' Who and Apple's speech transcriber. Get the latest version at <a href="https://github.com/Terminiator229/who-said-what/releases">github.com/Terminiator229/who-said-what/releases</a>.
+    </footer>
+
+  </div>
+</body>
+</html>
